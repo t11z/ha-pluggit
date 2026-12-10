@@ -1,6 +1,7 @@
 {
   "domain": "pluggit",
   "name": "Pluggit",
+  "categories": ["climate.fans_ventilation"],
   "codeowners": ["@t11z"],
   "config_flow": true,
   "dependencies": ["modbus"],
