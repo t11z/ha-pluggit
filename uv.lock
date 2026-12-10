@@ -1216,7 +1216,7 @@ dev = [
     { name = "modbus-connection", extras = ["tmodbus"], specifier = "==4.12.4" },
     { name = "mypy", specifier = ">=1.18" },
     { name = "pymodbus", specifier = "==3.13.1" },
-    { name = "pypluggit", editable = "../pypluggit" },
+    { name = "pypluggit", specifier = "==0.2.0" },
     { name = "pytest-homeassistant-custom-component", specifier = "==0.13.375" },
     { name = "ruff", specifier = ">=0.14" },
     { name = "tmodbus", specifier = "==0.6.2" },
@@ -2566,27 +2566,13 @@ wheels = [
 [[package]]
 name = "pypluggit"
 version = "0.2.0"
-source = { editable = "../pypluggit" }
+source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "modbus-connection" },
 ]
-
-[package.metadata]
-requires-dist = [
-    { name = "modbus-connection", specifier = ">=4.12.4" },
-    { name = "modbus-connection", extras = ["pymodbus"], marker = "extra == 'pymodbus'", specifier = ">=4.12.4" },
-    { name = "modbus-connection", extras = ["tmodbus"], marker = "extra == 'tmodbus'", specifier = ">=4.12.4" },
-]
-provides-extras = ["pymodbus", "tmodbus"]
-
-[package.metadata.requires-dev]
-dev = [
-    { name = "modbus-connection", extras = ["pymodbus"], specifier = ">=4.12.4" },
-    { name = "mypy", specifier = ">=1.13" },
-    { name = "pytest", specifier = ">=8.3" },
-    { name = "pytest-asyncio", specifier = ">=0.25" },
-    { name = "pytest-cov", specifier = ">=6.0" },
-    { name = "ruff", specifier = ">=0.8" },
+sdist = { url = "https://files.pythonhosted.org/packages/a9/84/72ebd8001d9765f963fb21e3875e1f69010cc783fcc2792673cb0713f379/pypluggit-0.2.0.tar.gz", hash = "sha256:6aaae4590b6ee620430b989fb569e399fa131d96f849076e7b357b430d096bcb", size = 8824, upload-time = "2026-12-10T20:26:21.16Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/91/32/d1f909bf911bf7994f2038bfeb1eb493eca8a815bc50ee5f962345d3c4e9/pypluggit-0.2.0-py3-none-any.whl", hash = "sha256:f2a6324cd2b4611d4dcea63163bb43d38d9a70aac82a89194e1e2222a937106b", size = 8456, upload-time = "2026-12-10T20:26:20.143Z" },
 ]
 
 [[package]]
