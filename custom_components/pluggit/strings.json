@@ -1,0 +1,130 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "[%key:common::config_flow::abort::already_configured_device%]",
+      "reconfigure_successful": "[%key:common::config_flow::abort::reconfigure_successful%]",
+      "unique_id_mismatch": "The address points to a different Pluggit unit."
+    },
+    "error": {
+      "cannot_connect": "[%key:common::config_flow::error::cannot_connect%]",
+      "unknown": "[%key:common::config_flow::error::unknown%]"
+    },
+    "step": {
+      "user": {
+        "data": {
+          "host": "[%key:common::config_flow::data::host%]",
+          "port": "[%key:common::config_flow::data::port%]"
+        },
+        "data_description": {
+          "host": "The hostname or IP address of the Pluggit unit.",
+          "port": "The Modbus TCP port of the unit, usually 502."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "outdoor_temperature": {
+        "name": "Outdoor air temperature"
+      },
+      "supply_temperature": {
+        "name": "Supply air temperature"
+      },
+      "extract_temperature": {
+        "name": "Extract air temperature"
+      },
+      "exhaust_temperature": {
+        "name": "Exhaust air temperature"
+      },
+      "room_temperature": {
+        "name": "Room temperature"
+      },
+      "fan1_speed": {
+        "name": "Fan 1 speed"
+      },
+      "fan2_speed": {
+        "name": "Fan 2 speed"
+      },
+      "fan_level": {
+        "name": "Fan level"
+      },
+      "unit_mode": {
+        "name": "Operating mode",
+        "state": {
+          "standby": "Standby",
+          "manual": "Manual",
+          "demand": "Demand",
+          "week_program": "Week program",
+          "servo_flow": "Servo flow",
+          "away": "Away",
+          "summer": "Summer",
+          "di_override": "DI override",
+          "hygrostat_override": "Hygrostat override",
+          "fireplace": "Fireplace",
+          "installer": "Installer",
+          "fail_safe_1": "Fail safe 1",
+          "fail_safe_2": "Fail safe 2",
+          "fail_off": "Fail off",
+          "defrost_off": "Defrost off",
+          "defrost": "Defrost",
+          "night": "Night"
+        }
+      },
+      "alarm": {
+        "name": "Alarm",
+        "state": {
+          "none": "None",
+          "exhaust_fan": "Exhaust air fan",
+          "supply_fan": "Supply air fan",
+          "bypass": "Bypass damper",
+          "t1_outdoor": "Outdoor air sensor (T1)",
+          "t2_supply": "Supply air sensor (T2)",
+          "t3_extract": "Extract air sensor (T3)",
+          "t4_exhaust": "Exhaust air sensor (T4)",
+          "t5_room": "Room air sensor (T5)",
+          "humidity_sensor": "Humidity sensor",
+          "outdoor_temperature": "Outdoor temperature",
+          "supply_temperature": "Supply temperature",
+          "overheat": "Overheating",
+          "communication": "Communication error",
+          "fire": "Fire",
+          "high_water_level": "High water level",
+          "fire_protection": "Fire protection"
+        }
+      },
+      "bypass_state": {
+        "name": "Bypass damper",
+        "state": {
+          "closed": "Closed",
+          "in_progress": "In progress",
+          "closing": "Closing",
+          "opening": "Opening",
+          "opened": "Open"
+        }
+      },
+      "filter_remaining": {
+        "name": "Filter remaining"
+      },
+      "filter_interval": {
+        "name": "Filter change interval"
+      },
+      "work_time": {
+        "name": "Operating hours"
+      },
+      "preheater_duty_cycle": {
+        "name": "Preheater duty cycle"
+      },
+      "bypass_min_temperature": {
+        "name": "Bypass minimum temperature"
+      },
+      "bypass_max_temperature": {
+        "name": "Bypass maximum temperature"
+      }
+    }
+  },
+  "exceptions": {
+    "update_error": {
+      "message": "Error communicating with the Pluggit unit: {error}"
+    }
+  }
+}

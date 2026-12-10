@@ -1,0 +1,45 @@
+[project]
+name = "ha-pluggit"
+version = "0.1.0"
+description = "Home Assistant integration for Pluggit ventilation units"
+requires-python = ">=3.14.2"
+
+[dependency-groups]
+dev = [
+    "pytest-homeassistant-custom-component==0.13.375",
+    "pypluggit==0.2.0",
+    # Requirements of Home Assistant's modbus integration (a dependency).
+    "pymodbus==3.13.1",
+    "modbus-connection[tmodbus]==4.12.4",
+    "tmodbus==0.6.2",
+    "ruff>=0.14",
+    "mypy>=1.18",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+addopts = "--cov=custom_components.pluggit --cov-report=term-missing --cov-fail-under=95"
+
+[tool.ruff]
+target-version = "py314"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "RUF", "D", "PL", "ASYNC", "BLE"]
+ignore = ["D203", "D213", "PLR2004"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["D"]
+
+[tool.ruff.lint.isort]
+force-sort-within-sections = true
+known-first-party = ["homeassistant", "custom_components"]
+combine-as-imports = true
+
+[tool.uv.sources]
+# Until pypluggit 0.2.0 is on PyPI.
+pypluggit = { path = "../pypluggit", editable = true }

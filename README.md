@@ -1,0 +1,84 @@
+# Pluggit for Home Assistant
+
+Home Assistant integration for Pluggit ventilation units (Avent AP190, AP310,
+AP460) over Modbus TCP. It polls the unit locally; no cloud is involved.
+
+The integration is built to the standards of Home Assistant Core and is meant
+to be submitted there. Until then you can install it as a custom integration.
+The domain (`pluggit`) and the unique IDs of all entities will stay the same, so
+switching to the Core version later keeps your history and automations.
+
+Tested with an AP310, firmware 2.68.
+
+## Installation
+
+### HACS
+
+1. In HACS, open the menu, choose **Custom repositories**, and add
+   `https://github.com/t11z/ha-pluggit` with type **Integration**.
+2. Install **Pluggit** and restart Home Assistant.
+
+### Manual
+
+Copy `custom_components/pluggit` into the `custom_components` folder of your
+Home Assistant configuration and restart.
+
+## Configuration
+
+**Settings → Devices & services → Add integration → Pluggit.** Enter the IP
+address or hostname of the unit and the Modbus TCP port (502 by default). The
+unit must be reachable on your network; Modbus TCP is enabled on Pluggit units
+with a network connection.
+
+You can change the address later with **Reconfigure** on the integration entry.
+
+The integration uses Home Assistant's Modbus integration for the connection, so
+it can share the connection with other consumers of the same unit. You do not
+need to configure the Modbus integration yourself.
+
+## Entities
+
+| Sensor | Notes |
+| --- | --- |
+| Outdoor, supply, extract and exhaust air temperature | T1 to T4 |
+| Room temperature | Only if a T5 room sensor is connected |
+| Fan 1 speed, fan 2 speed | rpm |
+| Fan level | 0 to 4 |
+| Operating mode | Standby, manual, demand, week program, away, summer, night, … |
+| Alarm | Last active alarm, "none" when everything is fine |
+| Bypass damper | Closed, opening, open, closing |
+| Filter remaining | Days until the filter change |
+| Operating hours | Diagnostic |
+| Filter change interval, preheater duty cycle, humidity, bypass thresholds | Disabled by default |
+
+Values refresh every 30 seconds.
+
+Controlling the unit (fan level, operating mode) is planned for a later
+version.
+
+## Known limitations
+
+- The unit does not reliably report which optional sensors are installed, so
+  humidity is disabled by default. Enable it if your unit has an RH sensor.
+- The unit cannot be discovered on the network; enter its address manually.
+
+## Removal
+
+Delete the integration entry under **Settings → Devices & services**, then
+remove it in HACS (or delete `custom_components/pluggit`) and restart.
+
+## Development
+
+Home Assistant does not run on Windows; run the tests on Linux or WSL:
+
+```bash
+uv sync
+uv run pytest
+uv run ruff check . && uv run ruff format --check .
+```
+
+The device library is [pypluggit](https://github.com/t11z/pypluggit).
+
+## License
+
+MIT

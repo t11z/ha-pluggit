@@ -1,0 +1,130 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "Gerät ist bereits konfiguriert",
+      "reconfigure_successful": "Die Neukonfiguration war erfolgreich",
+      "unique_id_mismatch": "Die Adresse gehört zu einem anderen Pluggit-Gerät."
+    },
+    "error": {
+      "cannot_connect": "Verbindung fehlgeschlagen",
+      "unknown": "Unerwarteter Fehler"
+    },
+    "step": {
+      "user": {
+        "data": {
+          "host": "Host",
+          "port": "Port"
+        },
+        "data_description": {
+          "host": "Hostname oder IP-Adresse des Pluggit-Geräts.",
+          "port": "Der Modbus-TCP-Port des Geräts, meist 502."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "outdoor_temperature": {
+        "name": "Außenlufttemperatur"
+      },
+      "supply_temperature": {
+        "name": "Zulufttemperatur"
+      },
+      "extract_temperature": {
+        "name": "Ablufttemperatur"
+      },
+      "exhaust_temperature": {
+        "name": "Fortlufttemperatur"
+      },
+      "room_temperature": {
+        "name": "Raumtemperatur"
+      },
+      "fan1_speed": {
+        "name": "Drehzahl Ventilator 1"
+      },
+      "fan2_speed": {
+        "name": "Drehzahl Ventilator 2"
+      },
+      "fan_level": {
+        "name": "Lüfterstufe"
+      },
+      "unit_mode": {
+        "name": "Betriebsart",
+        "state": {
+          "standby": "Standby",
+          "manual": "Manuell",
+          "demand": "Bedarfsgeführt",
+          "week_program": "Wochenprogramm",
+          "servo_flow": "Servo-Flow",
+          "away": "Abwesend",
+          "summer": "Sommer",
+          "di_override": "DI-Übersteuerung",
+          "hygrostat_override": "Hygrostat-Übersteuerung",
+          "fireplace": "Kamin",
+          "installer": "Installateur",
+          "fail_safe_1": "Notbetrieb 1",
+          "fail_safe_2": "Notbetrieb 2",
+          "fail_off": "Störung aus",
+          "defrost_off": "Abtauen aus",
+          "defrost": "Abtauen",
+          "night": "Nacht"
+        }
+      },
+      "alarm": {
+        "name": "Alarm",
+        "state": {
+          "none": "Keiner",
+          "exhaust_fan": "Fortluftventilator",
+          "supply_fan": "Zuluftventilator",
+          "bypass": "Bypassklappe",
+          "t1_outdoor": "Außenluftfühler (T1)",
+          "t2_supply": "Zuluftfühler (T2)",
+          "t3_extract": "Abluftfühler (T3)",
+          "t4_exhaust": "Fortluftfühler (T4)",
+          "t5_room": "Raumluftfühler (T5)",
+          "humidity_sensor": "Feuchtefühler",
+          "outdoor_temperature": "Außentemperatur",
+          "supply_temperature": "Zulufttemperatur",
+          "overheat": "Übertemperatur",
+          "communication": "Kommunikationsfehler",
+          "fire": "Brand",
+          "high_water_level": "Hoher Wasserstand",
+          "fire_protection": "Brandschutz"
+        }
+      },
+      "bypass_state": {
+        "name": "Bypassklappe",
+        "state": {
+          "closed": "Geschlossen",
+          "in_progress": "In Bewegung",
+          "closing": "Schließt",
+          "opening": "Öffnet",
+          "opened": "Offen"
+        }
+      },
+      "filter_remaining": {
+        "name": "Filter-Restlaufzeit"
+      },
+      "filter_interval": {
+        "name": "Filterwechselintervall"
+      },
+      "work_time": {
+        "name": "Betriebsstunden"
+      },
+      "preheater_duty_cycle": {
+        "name": "Vorheizregister-Leistung"
+      },
+      "bypass_min_temperature": {
+        "name": "Bypass-Mindesttemperatur"
+      },
+      "bypass_max_temperature": {
+        "name": "Bypass-Höchsttemperatur"
+      }
+    }
+  },
+  "exceptions": {
+    "update_error": {
+      "message": "Fehler bei der Kommunikation mit dem Pluggit-Gerät: {error}"
+    }
+  }
+}

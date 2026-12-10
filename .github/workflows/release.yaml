@@ -1,0 +1,27 @@
+name: Release
+
+# Attaches a zip of the integration to each GitHub release, for HACS.
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  zip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check tag matches manifest version
+        run: |
+          version=$(jq -r .version custom_components/pluggit/manifest.json)
+          if [ "v${version}" != "${GITHUB_REF_NAME}" ]; then
+            echo "Tag ${GITHUB_REF_NAME} does not match manifest version ${version}"
+            exit 1
+          fi
+      - run: cd custom_components/pluggit && zip -r ../../pluggit.zip .
+      - run: gh release upload "${GITHUB_REF_NAME}" pluggit.zip
+        env:
+          GH_TOKEN: ${{ github.token }}

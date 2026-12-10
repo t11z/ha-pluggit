@@ -1,0 +1,14 @@
+{
+  "domain": "pluggit",
+  "name": "Pluggit",
+  "codeowners": ["@t11z"],
+  "config_flow": true,
+  "dependencies": ["modbus"],
+  "documentation": "https://github.com/t11z/ha-pluggit",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/t11z/ha-pluggit/issues",
+  "loggers": ["modbus_connection", "pypluggit"],
+  "requirements": ["pypluggit==0.2.0"],
+  "version": "0.1.0"
+}

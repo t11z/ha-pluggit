@@ -1,0 +1,50 @@
+# serializer version: 1
+# name: test_diagnostics
+  dict({
+    'device_info': dict({
+      'components': list([
+        'APPS',
+        'BYPASS',
+        'EXTERNAL_OVERRIDE',
+        'FIREPLACE',
+        'HRC2',
+        'HUMIDITY_SENSOR',
+        'SERVO_FLOW',
+        'VOC_SENSOR',
+        'WEEK_PROGRAM',
+        'ZIGBEE',
+      ]),
+      'device_type': 2,
+      'firmware_version': '2.68',
+      'name': 'Ventilation unit',
+      'serial_number': '**REDACTED**',
+    }),
+    'entry': dict({
+      'host': '**REDACTED**',
+      'port': 502,
+    }),
+    'state': dict({
+      'alarm': 0,
+      'bypass_max_temperature': 21.0,
+      'bypass_min_temperature': 13.0,
+      'bypass_state': 0,
+      'device_time': '2026-12-10T14:42:47',
+      'exhaust_temperature': 12.8,
+      'extract_temperature': 24.2,
+      'fan1_speed': 1139,
+      'fan2_speed': 1128,
+      'fan_level': 2,
+      'filter_interval_days': 360,
+      'filter_remaining_days': 133,
+      'humidity': 0,
+      'outdoor_temperature': 11.6,
+      'preheater_duty_cycle': 0,
+      'room_temperature': None,
+      'supply_temperature': 16.7,
+      'unit_mode': 1,
+      'voc': 0,
+      'week_program': 2,
+      'work_time_hours': 62015,
+    }),
+  })
+# ---

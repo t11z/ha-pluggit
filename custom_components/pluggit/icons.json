@@ -1,0 +1,22 @@
+{
+  "entity": {
+    "sensor": {
+      "fan1_speed": { "default": "mdi:fan" },
+      "fan2_speed": { "default": "mdi:fan" },
+      "fan_level": { "default": "mdi:fan-speed-2" },
+      "unit_mode": { "default": "mdi:hvac" },
+      "alarm": {
+        "default": "mdi:alert-circle",
+        "state": { "none": "mdi:check-circle-outline" }
+      },
+      "bypass_state": {
+        "default": "mdi:valve",
+        "state": { "closed": "mdi:valve-closed", "opened": "mdi:valve-open" }
+      },
+      "filter_remaining": { "default": "mdi:air-filter" },
+      "filter_interval": { "default": "mdi:air-filter" },
+      "work_time": { "default": "mdi:timer-outline" },
+      "preheater_duty_cycle": { "default": "mdi:heating-coil" }
+    }
+  }
+}
