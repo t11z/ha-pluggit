@@ -32,8 +32,11 @@ from .conftest import setup_integration
 
 @pytest.fixture(autouse=True)
 def only_this_platform() -> Generator[None]:
-    """Load only the platform under test."""
-    with patch("custom_components.pluggit.PLATFORMS", [Platform.FAN]):
+    """Load only the platform under test, without waiting for mode switches."""
+    with (
+        patch("custom_components.pluggit.PLATFORMS", [Platform.FAN]),
+        patch("custom_components.pluggit.fan.MODE_SWITCH_DELAY", 0),
+    ):
         yield
 
 

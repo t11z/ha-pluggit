@@ -1,5 +1,6 @@
 """Fan platform for Pluggit."""
 
+import asyncio
 from collections.abc import Awaitable
 from typing import Any, override
 
@@ -23,6 +24,9 @@ from .entity import PluggitEntity
 PARALLEL_UPDATES = 1
 
 SPEED_RANGE = (1, FAN_LEVEL_MAX)
+
+# The unit takes about a second to report a new operating mode.
+MODE_SWITCH_DELAY = 1.5
 
 PRESET_MANUAL = "manual"
 PRESET_DEMAND = "demand"
@@ -121,6 +125,7 @@ class PluggitFan(PluggitEntity, FanEntity):
         if (end := END_COMMANDS.get(current)) is not None:
             await self._async_call(device.async_send_mode_command(end))
         await self._async_call(device.async_send_mode_command(command))
+        await asyncio.sleep(MODE_SWITCH_DELAY)
 
     @override
     async def async_set_percentage(self, percentage: int) -> None:
