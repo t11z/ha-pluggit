@@ -193,3 +193,23 @@ async def test_write_error(
     patch_unit.fail_write(FAN_LEVEL, ModbusConnectionError("down"))
     with pytest.raises(HomeAssistantError, match="Error sending the command"):
         await call(hass, SERVICE_SET_PERCENTAGE, **{ATTR_PERCENTAGE: 100})
+
+
+async def test_end_command_returns_to_requested_mode(
+    hass: HomeAssistant,
+    patch_unit: MockModbusUnit,
+    mock_config_entry: MockConfigEntry,
+) -> None:
+    """Ending fireplace mode returns to manual; no further command is sent."""
+    patch_unit.holding[UNIT_MODE] = 9
+
+    def unit_behaviour(event: WriteEvent) -> None:
+        if event.address == MODE_COMMAND and event.values[0] == 0x8040:
+            patch_unit.holding[UNIT_MODE] = 1
+
+    patch_unit.on_write(unit_behaviour)
+    await setup_integration(hass, mock_config_entry)
+    writes = record_writes(patch_unit)
+    await call(hass, SERVICE_SET_PRESET_MODE, **{ATTR_PRESET_MODE: "manual"})
+    assert writes == [(MODE_COMMAND, [0x8040, 0])]
+    assert hass.states.get(ENTITY_ID).attributes[ATTR_PRESET_MODE] == "manual"

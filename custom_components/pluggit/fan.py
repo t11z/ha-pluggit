@@ -123,7 +123,14 @@ class PluggitFan(PluggitEntity, FanEntity):
             return
         device = self.coordinator.device
         if (end := END_COMMANDS.get(current)) is not None:
+            # A command sent right after an end command is lost, and the unit
+            # stays in the temporary mode. Wait until it has returned to the
+            # previous mode, which may already be the one requested.
             await self._async_call(device.async_send_mode_command(end))
+            await asyncio.sleep(MODE_SWITCH_DELAY)
+            await self.coordinator.async_refresh()
+            if self.coordinator.data.unit_mode == target_mode:
+                return
         await self._async_call(device.async_send_mode_command(command))
         await asyncio.sleep(MODE_SWITCH_DELAY)
 
