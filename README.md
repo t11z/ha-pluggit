@@ -38,6 +38,22 @@ need to configure the Modbus integration yourself.
 
 ## Entities
 
+### Fan
+
+One fan entity controls the ventilation:
+
+- **Speed**: the four fan levels map to 25, 50, 75 and 100 %. Turning the fan
+  off sets level 0; turning it on without a speed sets level 1.
+- **Preset modes**: manual, demand, week program, away and fireplace. Away and
+  fireplace are temporary modes; switching to another preset ends them first.
+  While the unit is in a mode that is not a preset (for example defrost), the
+  preset is empty.
+
+Night and summer mode are not offered: an AP310 with firmware 2.68 ignores
+these commands.
+
+### Sensors
+
 | Sensor | Notes |
 | --- | --- |
 | Outdoor, supply, extract and exhaust air temperature | T1 to T4 |
@@ -51,10 +67,7 @@ need to configure the Modbus integration yourself.
 | Operating hours | Diagnostic |
 | Filter change interval, preheater duty cycle, humidity, bypass thresholds | Disabled by default |
 
-Values refresh every 30 seconds.
-
-Controlling the unit (fan level, operating mode) is planned for a later
-version.
+Values refresh every 30 seconds, and right after every command.
 
 ## Known limitations
 

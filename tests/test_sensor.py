@@ -1,5 +1,8 @@
 """Tests for Pluggit sensors."""
 
+from collections.abc import Generator
+from unittest.mock import patch
+
 from modbus_connection.mock import MockModbusUnit
 import pytest
 from pytest_homeassistant_custom_component.common import (
@@ -8,10 +11,18 @@ from pytest_homeassistant_custom_component.common import (
 )
 from syrupy.assertion import SnapshotAssertion
 
+from homeassistant.const import Platform
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import entity_registry as er
 
 from .conftest import setup_integration
+
+
+@pytest.fixture(autouse=True)
+def only_this_platform() -> Generator[None]:
+    """Load only the platform under test."""
+    with patch("custom_components.pluggit.PLATFORMS", [Platform.SENSOR]):
+        yield
 
 
 @pytest.mark.usefixtures("entity_registry_enabled_by_default")

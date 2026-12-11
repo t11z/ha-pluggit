@@ -10,7 +10,7 @@ from homeassistant.core import HomeAssistant
 from .const import UNIT_ID
 from .coordinator import PluggitConfigEntry, PluggitCoordinator
 
-PLATFORMS: list[Platform] = [Platform.SENSOR]
+PLATFORMS: list[Platform] = [Platform.FAN, Platform.SENSOR]
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: PluggitConfigEntry) -> bool:

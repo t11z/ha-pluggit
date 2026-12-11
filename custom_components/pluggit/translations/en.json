@@ -23,6 +23,21 @@
     }
   },
   "entity": {
+    "fan": {
+      "ventilation": {
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "manual": "Manual",
+              "demand": "Demand",
+              "week_program": "Week program",
+              "away": "Away",
+              "fireplace": "Fireplace"
+            }
+          }
+        }
+      }
+    },
     "sensor": {
       "outdoor_temperature": {
         "name": "Outdoor air temperature"
@@ -125,6 +140,9 @@
   "exceptions": {
     "update_error": {
       "message": "Error communicating with the Pluggit unit: {error}"
+    },
+    "write_error": {
+      "message": "Error sending the command to the Pluggit unit: {error}"
     }
   }
 }
