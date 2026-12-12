@@ -10,6 +10,13 @@ switching to the Core version later keeps your history and automations.
 
 Tested with an AP310, firmware 2.68.
 
+![Ventilation dashboard built from the integration's entities](docs/dashboard.png)
+
+Fan level and operating mode, the four air temperatures, heat recovery
+efficiency, bypass, filter and alarm status, all in one dashboard. It uses only
+built-in cards; the [dashboard template](examples/README.md) (English and German)
+lets you set it up in a few minutes.
+
 ## Installation
 
 ### Marketplace (Home Assistant 2026.11 and newer)

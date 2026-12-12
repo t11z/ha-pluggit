@@ -1,0 +1,201 @@
+# Pluggit-Lüftungsdashboard. In den Raw-Konfigurationseditor eines neuen Dashboards einfügen.
+# Braucht die Template-Sensoren aus templates.yaml und die Entity-IDs einer deutschen
+# Installation; siehe examples/README.md.
+title: Lüftung
+views:
+- title: Lüftung
+  path: ventilation
+  icon: mdi:hvac
+  type: sections
+  max_columns: 4
+  sections:
+  - type: grid
+    cards:
+    - type: heading
+      heading: Steuerung
+      icon: mdi:fan
+    - type: tile
+      entity: fan.pluggit
+      name: Lüftung
+      grid_options:
+        columns: 12
+      features:
+      - type: fan-speed
+      - type: fan-preset-modes
+        style: icons
+        preset_modes:
+        - manual
+        - demand
+        - week_program
+        - away
+        - fireplace
+      features_position: bottom
+    - type: tile
+      entity: sensor.pluggit_betriebsart
+      name: Betriebsart
+    - type: tile
+      entity: sensor.pluggit_lufterstufe
+      name: Stufe
+    - type: tile
+      entity: sensor.pluggit_drehzahl_ventilator_1
+      name: Ventilator 1
+    - type: tile
+      entity: sensor.pluggit_drehzahl_ventilator_2
+      name: Ventilator 2
+    - type: history-graph
+      title: Drehzahlen (24 h)
+      hours_to_show: 24
+      grid_options:
+        columns: 12
+      entities:
+      - entity: sensor.pluggit_drehzahl_ventilator_1
+        name: Ventilator 1
+      - entity: sensor.pluggit_drehzahl_ventilator_2
+        name: Ventilator 2
+  - type: grid
+    cards:
+    - type: heading
+      heading: Wärmerückgewinnung
+      icon: mdi:heat-wave
+    - type: gauge
+      entity: sensor.pluggit_warmeruckgewinnung_abluftseitig
+      name: Wirkungsgrad
+      min: 0
+      max: 100
+      severity:
+        green: 75
+        yellow: 50
+        red: 0
+      grid_options:
+        columns: 12
+        rows: 3
+    - type: tile
+      entity: sensor.pluggit_warmeruckgewinnung_zuluftseitig
+      name: Zuluftseitig
+      icon: mdi:home-import-outline
+    - type: tile
+      entity: sensor.pluggit_temperaturgewinn
+      name: Zuluft wärmer als außen
+      icon: mdi:thermometer-plus
+    - type: tile
+      entity: sensor.pluggit_vorheizregister_leistung
+      name: Vorheizregister
+      icon: mdi:radiator
+    - type: history-graph
+      title: Wirkungsgrad (24 h)
+      hours_to_show: 24
+      grid_options:
+        columns: 12
+      entities:
+      - entity: sensor.pluggit_warmeruckgewinnung_abluftseitig
+        name: Abluftseitig
+      - entity: sensor.pluggit_warmeruckgewinnung_zuluftseitig
+        name: Zuluftseitig
+    - type: markdown
+      grid_options:
+        columns: 12
+      content: |-
+        Wirkungsgrad aus den Temperaturen, nur bei geschlossenem Bypass.
+
+        **Wirkungsgrad (abluftseitig):** (Abluft − Fortluft) / (Abluft − Außenluft)
+
+        **Zuluftseitig:** (Zuluft − Außenluft) / (Abluft − Außenluft), hängt stark vom Einbauort des Zuluftfühlers ab.
+  - type: grid
+    cards:
+    - type: heading
+      heading: Temperaturen
+      icon: mdi:thermometer
+    - type: tile
+      entity: sensor.pluggit_aussenlufttemperatur
+      name: Außenluft
+      icon: mdi:home-import-outline
+    - type: tile
+      entity: sensor.pluggit_zulufttemperatur
+      name: Zuluft
+      icon: mdi:home-thermometer
+    - type: tile
+      entity: sensor.pluggit_ablufttemperatur
+      name: Abluft
+      icon: mdi:home-export-outline
+    - type: tile
+      entity: sensor.pluggit_fortlufttemperatur
+      name: Fortluft
+      icon: mdi:weather-windy
+    - type: history-graph
+      title: Temperaturen (24 h)
+      hours_to_show: 24
+      grid_options:
+        columns: 12
+      entities:
+      - entity: sensor.pluggit_aussenlufttemperatur
+        name: Außenluft
+      - entity: sensor.pluggit_zulufttemperatur
+        name: Zuluft
+      - entity: sensor.pluggit_ablufttemperatur
+        name: Abluft
+      - entity: sensor.pluggit_fortlufttemperatur
+        name: Fortluft
+    - type: statistics-graph
+      title: Außenluft, Tagesmittel (30 Tage)
+      days_to_show: 30
+      period: day
+      stat_types:
+      - mean
+      - min
+      - max
+      chart_type: line
+      grid_options:
+        columns: 12
+      entities:
+      - entity: sensor.pluggit_aussenlufttemperatur
+        name: Außenluft
+  - type: grid
+    cards:
+    - type: heading
+      heading: Status & Wartung
+      icon: mdi:information-outline
+    - type: tile
+      entity: sensor.pluggit_alarm
+      name: Alarm
+    - type: tile
+      entity: sensor.pluggit_bypassklappe
+      name: Bypass
+    - type: tile
+      entity: sensor.pluggit_bypass_mindesttemperatur
+      name: Bypass min.
+      icon: mdi:thermometer-chevron-up
+    - type: tile
+      entity: sensor.pluggit_bypass_hochsttemperatur
+      name: Bypass max.
+      icon: mdi:thermometer-chevron-up
+    - type: gauge
+      entity: sensor.pluggit_filter_restlaufzeit
+      name: Filter-Restlaufzeit
+      min: 0
+      max: 360
+      severity:
+        green: 60
+        yellow: 14
+        red: 0
+      grid_options:
+        columns: 6
+        rows: 2
+    - type: tile
+      entity: sensor.pluggit_filterwechselintervall
+      name: Filterintervall
+      icon: mdi:calendar-sync
+    - type: tile
+      entity: sensor.pluggit_betriebsstunden
+      name: Betriebsstunden
+    - type: history-graph
+      title: Stufe, Modus, Bypass (24 h)
+      hours_to_show: 24
+      grid_options:
+        columns: 12
+      entities:
+      - entity: sensor.pluggit_lufterstufe
+        name: Stufe
+      - entity: sensor.pluggit_betriebsart
+        name: Betriebsart
+      - entity: sensor.pluggit_bypassklappe
+        name: Bypass

@@ -1,0 +1,201 @@
+# Pluggit ventilation dashboard. Paste into a new dashboard's raw configuration editor.
+# Needs the template sensors from templates.yaml and the entity IDs of an English
+# installation; see examples/README.md.
+title: Ventilation
+views:
+- title: Ventilation
+  path: ventilation
+  icon: mdi:hvac
+  type: sections
+  max_columns: 4
+  sections:
+  - type: grid
+    cards:
+    - type: heading
+      heading: Control
+      icon: mdi:fan
+    - type: tile
+      entity: fan.pluggit
+      name: Ventilation
+      grid_options:
+        columns: 12
+      features:
+      - type: fan-speed
+      - type: fan-preset-modes
+        style: icons
+        preset_modes:
+        - manual
+        - demand
+        - week_program
+        - away
+        - fireplace
+      features_position: bottom
+    - type: tile
+      entity: sensor.pluggit_operating_mode
+      name: Operating mode
+    - type: tile
+      entity: sensor.pluggit_fan_level
+      name: Fan level
+    - type: tile
+      entity: sensor.pluggit_fan_1_speed
+      name: Fan 1
+    - type: tile
+      entity: sensor.pluggit_fan_2_speed
+      name: Fan 2
+    - type: history-graph
+      title: Fan speeds (24 h)
+      hours_to_show: 24
+      grid_options:
+        columns: 12
+      entities:
+      - entity: sensor.pluggit_fan_1_speed
+        name: Fan 1
+      - entity: sensor.pluggit_fan_2_speed
+        name: Fan 2
+  - type: grid
+    cards:
+    - type: heading
+      heading: Heat recovery
+      icon: mdi:heat-wave
+    - type: gauge
+      entity: sensor.pluggit_heat_recovery_efficiency
+      name: Efficiency
+      min: 0
+      max: 100
+      severity:
+        green: 75
+        yellow: 50
+        red: 0
+      grid_options:
+        columns: 12
+        rows: 3
+    - type: tile
+      entity: sensor.pluggit_heat_recovery_efficiency_supply_side
+      name: Supply side
+      icon: mdi:home-import-outline
+    - type: tile
+      entity: sensor.pluggit_supply_air_temperature_gain
+      name: Supply above outdoor
+      icon: mdi:thermometer-plus
+    - type: tile
+      entity: sensor.pluggit_preheater_duty_cycle
+      name: Preheater
+      icon: mdi:radiator
+    - type: history-graph
+      title: Efficiency (24 h)
+      hours_to_show: 24
+      grid_options:
+        columns: 12
+      entities:
+      - entity: sensor.pluggit_heat_recovery_efficiency
+        name: Exhaust side
+      - entity: sensor.pluggit_heat_recovery_efficiency_supply_side
+        name: Supply side
+    - type: markdown
+      grid_options:
+        columns: 12
+      content: |-
+        Efficiency from the temperatures, only while the bypass is closed.
+
+        **Efficiency (exhaust side):** (extract − exhaust) / (extract − outdoor)
+
+        **Supply side:** (supply − outdoor) / (extract − outdoor); depends a lot on where the supply air sensor sits.
+  - type: grid
+    cards:
+    - type: heading
+      heading: Temperatures
+      icon: mdi:thermometer
+    - type: tile
+      entity: sensor.pluggit_outdoor_air_temperature
+      name: Outdoor
+      icon: mdi:home-import-outline
+    - type: tile
+      entity: sensor.pluggit_supply_air_temperature
+      name: Supply
+      icon: mdi:home-thermometer
+    - type: tile
+      entity: sensor.pluggit_extract_air_temperature
+      name: Extract
+      icon: mdi:home-export-outline
+    - type: tile
+      entity: sensor.pluggit_exhaust_air_temperature
+      name: Exhaust
+      icon: mdi:weather-windy
+    - type: history-graph
+      title: Temperatures (24 h)
+      hours_to_show: 24
+      grid_options:
+        columns: 12
+      entities:
+      - entity: sensor.pluggit_outdoor_air_temperature
+        name: Outdoor
+      - entity: sensor.pluggit_supply_air_temperature
+        name: Supply
+      - entity: sensor.pluggit_extract_air_temperature
+        name: Extract
+      - entity: sensor.pluggit_exhaust_air_temperature
+        name: Exhaust
+    - type: statistics-graph
+      title: Outdoor air, daily (30 days)
+      days_to_show: 30
+      period: day
+      stat_types:
+      - mean
+      - min
+      - max
+      chart_type: line
+      grid_options:
+        columns: 12
+      entities:
+      - entity: sensor.pluggit_outdoor_air_temperature
+        name: Outdoor
+  - type: grid
+    cards:
+    - type: heading
+      heading: Status & maintenance
+      icon: mdi:information-outline
+    - type: tile
+      entity: sensor.pluggit_alarm
+      name: Alarm
+    - type: tile
+      entity: sensor.pluggit_bypass_damper
+      name: Bypass
+    - type: tile
+      entity: sensor.pluggit_bypass_minimum_temperature
+      name: Bypass min.
+      icon: mdi:thermometer-chevron-up
+    - type: tile
+      entity: sensor.pluggit_bypass_maximum_temperature
+      name: Bypass max.
+      icon: mdi:thermometer-chevron-up
+    - type: gauge
+      entity: sensor.pluggit_filter_remaining
+      name: Filter remaining
+      min: 0
+      max: 360
+      severity:
+        green: 60
+        yellow: 14
+        red: 0
+      grid_options:
+        columns: 6
+        rows: 2
+    - type: tile
+      entity: sensor.pluggit_filter_change_interval
+      name: Filter interval
+      icon: mdi:calendar-sync
+    - type: tile
+      entity: sensor.pluggit_operating_hours
+      name: Operating hours
+    - type: history-graph
+      title: Level, mode, bypass (24 h)
+      hours_to_show: 24
+      grid_options:
+        columns: 12
+      entities:
+      - entity: sensor.pluggit_fan_level
+        name: Fan level
+      - entity: sensor.pluggit_operating_mode
+        name: Operating mode
+      - entity: sensor.pluggit_bypass_damper
+        name: Bypass

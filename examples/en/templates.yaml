@@ -1,0 +1,31 @@
+# Template sensors for the Pluggit dashboard. Add to configuration.yaml (or a package).
+template:
+- sensor:
+  - name: Pluggit heat recovery efficiency
+    unique_id: pluggit_heat_recovery_efficiency
+    unit_of_measurement: '%'
+    state_class: measurement
+    icon: mdi:heat-wave
+    state: |
+      {% set o = states('sensor.pluggit_outdoor_air_temperature') | float(none) %}{% set e = states('sensor.pluggit_extract_air_temperature') | float(none) %}{% set x = states('sensor.pluggit_exhaust_air_temperature') | float(none) %}
+      {% if None not in [o, e, x] and is_state('sensor.pluggit_bypass_damper', 'closed') and (e - o) > 5 %}
+        {{ ((e - x) / (e - o) * 100) | round(0) }}
+      {% else %}{{ none }}{% endif %}
+  - name: Pluggit heat recovery efficiency supply side
+    unique_id: pluggit_heat_recovery_efficiency_supply_side
+    unit_of_measurement: '%'
+    state_class: measurement
+    icon: mdi:heat-wave
+    state: |
+      {% set o = states('sensor.pluggit_outdoor_air_temperature') | float(none) %}{% set e = states('sensor.pluggit_extract_air_temperature') | float(none) %}{% set s = states('sensor.pluggit_supply_air_temperature') | float(none) %}
+      {% if None not in [o, e, s] and is_state('sensor.pluggit_bypass_damper', 'closed') and (e - o) > 5 %}
+        {{ ((s - o) / (e - o) * 100) | round(0) }}
+      {% else %}{{ none }}{% endif %}
+  - name: Pluggit supply air temperature gain
+    unique_id: pluggit_supply_air_temperature_gain
+    unit_of_measurement: °C
+    device_class: temperature
+    state_class: measurement
+    state: |
+      {% set o = states('sensor.pluggit_outdoor_air_temperature') | float(none) %}{% set s = states('sensor.pluggit_supply_air_temperature') | float(none) %}
+      {% if None not in [o, s] %}{{ (s - o) | round(1) }}{% else %}{{ none }}{% endif %}
