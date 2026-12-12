@@ -12,7 +12,20 @@ Tested with an AP310, firmware 2.68.
 
 ## Installation
 
-### HACS
+### Marketplace (Home Assistant 2026.11 and newer)
+
+Home Assistant's built-in Marketplace replaces HACS from 2026.11 on.
+
+1. Go to **Settings → Marketplace** and select **Add from link** in the upper
+   right corner.
+2. Enter `https://github.com/t11z/ha-pluggit` and select **Add**. The first
+   time, the Marketplace asks you to connect GitHub.
+3. Open **Pluggit** in the list and select **Install**.
+4. If the Marketplace asks for a restart, restart Home Assistant.
+
+Updates then appear under **Settings → Updates**.
+
+### HACS (Home Assistant 2026.10)
 
 1. In HACS, open the menu, choose **Custom repositories**, and add
    `https://github.com/t11z/ha-pluggit` with type **Integration**.
